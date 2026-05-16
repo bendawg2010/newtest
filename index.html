@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tennessee Bird Tamer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-wrap">
+    <canvas id="game" width="512" height="384"></canvas>
+
+    <div id="hud">
+      <span id="hud-map">Oak Ridge Town</span>
+      <span class="hud-keys">arrows/wasd move • space/Z talk • M menu</span>
+    </div>
+
+    <!-- Title -->
+    <div id="title-screen" class="overlay">
+      <div class="title-inner">
+        <h1>Tennessee Bird Tamer</h1>
+        <p class="subtitle">A wild birds adventure — starting in Oak Ridge.</p>
+        <div class="title-btns">
+          <button id="btn-new">New Game</button>
+          <button id="btn-load">Continue</button>
+        </div>
+        <p class="title-credits">
+          Three Oak Ridge starters: Northern Cardinal · Eastern Bluebird · American Goldfinch.<br>
+          Explore Route 1 and the Deep Hollow to find chickadees, jays, mockingbirds, hawks and more.
+        </p>
+      </div>
+    </div>
+
+    <!-- Starter pick -->
+    <div id="starter-screen" class="overlay hidden">
+      <div class="starter-inner">
+        <h2>Choose your starter</h2>
+        <p class="subtitle">Prof. Cedar found three young birds in the Oak Ridge thickets.</p>
+        <div id="starter-options"></div>
+      </div>
+    </div>
+
+    <!-- Dialog -->
+    <div id="dialog" class="hidden">
+      <div id="dialog-text"></div>
+      <div class="dialog-hint">▼ space/Z</div>
+    </div>
+
+    <!-- Battle -->
+    <div id="battle-screen" class="hidden">
+      <div id="battle-arena">
+        <div class="battle-side enemy-side">
+          <div id="battle-enemy" class="battle-box"></div>
+          <canvas id="enemy-sprite-cv" width="144" height="144"></canvas>
+        </div>
+        <div class="battle-side player-side">
+          <canvas id="player-sprite-cv" width="144" height="144"></canvas>
+          <div id="battle-player" class="battle-box"></div>
+        </div>
+      </div>
+      <div id="battle-log"></div>
+      <div id="battle-menu" class="battle-actions">
+        <button id="btn-fight">Fight</button>
+        <button id="btn-bag">Bag</button>
+        <button id="btn-party">Flock</button>
+        <button id="btn-run">Run</button>
+      </div>
+      <div id="battle-moves" class="hidden"></div>
+      <div id="battle-bag" class="hidden"></div>
+      <div id="battle-party" class="hidden"></div>
+    </div>
+
+    <!-- Pause menu -->
+    <div id="menu" class="overlay hidden">
+      <div class="menu-inner">
+        <h2>Menu</h2>
+        <div id="menu-party"></div>
+        <div id="menu-bag"></div>
+        <p class="small">Press M or Esc to close</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
