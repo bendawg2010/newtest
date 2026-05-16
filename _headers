@@ -1,0 +1,7 @@
+/*
+  Cache-Control: public, max-age=300, must-revalidate
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+
+/js/*
+  Cache-Control: public, max-age=300, must-revalidate

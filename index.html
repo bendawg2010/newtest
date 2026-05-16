@@ -2,6 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="theme-color" content="#1a1a22">
   <title>Tennessee Bird Tamer</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -11,7 +16,7 @@
 
     <div id="hud">
       <span id="hud-map">Oak Ridge Town</span>
-      <span class="hud-keys">arrows/wasd move • space/Z talk • M menu</span>
+      <span class="hud-keys">arrows/wasd · space/Z talk · M menu</span>
     </div>
 
     <!-- Title -->
@@ -42,7 +47,7 @@
     <!-- Dialog -->
     <div id="dialog" class="hidden">
       <div id="dialog-text"></div>
-      <div class="dialog-hint">▼ space/Z</div>
+      <div class="dialog-hint">▼ tap / space</div>
     </div>
 
     <!-- Battle -->
@@ -75,8 +80,23 @@
         <h2>Menu</h2>
         <div id="menu-party"></div>
         <div id="menu-bag"></div>
-        <p class="small">Press M or Esc to close</p>
+        <p class="small">Press M, Esc, or tap B to close</p>
       </div>
+    </div>
+  </div>
+
+  <!-- Touch controls (GBA-style) -->
+  <div id="touch-controls">
+    <div id="dpad" class="dpad">
+      <button class="d-btn d-up"    data-key="ArrowUp"    aria-label="Up"></button>
+      <button class="d-btn d-down"  data-key="ArrowDown"  aria-label="Down"></button>
+      <button class="d-btn d-left"  data-key="ArrowLeft"  aria-label="Left"></button>
+      <button class="d-btn d-right" data-key="ArrowRight" aria-label="Right"></button>
+      <div class="d-center"></div>
+    </div>
+    <div id="action-buttons">
+      <button class="abtn b-btn" data-key="Escape" aria-label="B / Menu">B</button>
+      <button class="abtn a-btn" data-key=" "      aria-label="A / Action">A</button>
     </div>
   </div>
 

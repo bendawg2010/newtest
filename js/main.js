@@ -74,6 +74,66 @@ function anyConsumeKey(...ks) {
   return null;
 }
 
+// ============== TOUCH CONTROLS ==============
+const touchControls = document.getElementById('touch-controls');
+const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || window.matchMedia('(pointer: coarse)').matches;
+if (isTouch) touchControls.classList.add('visible');
+
+function setKeyState(k, down) {
+  const lower = k.toLowerCase();
+  if (down) {
+    if (!keys[lower]) keyOnce[lower] = true;
+    keys[lower] = true;
+  } else {
+    keys[lower] = false;
+  }
+}
+
+// pointer-tracking for buttons (supports finger sliding across the dpad)
+const pointerState = new Map();  // pointerId -> key currently held
+
+function btnFromTarget(t) {
+  while (t && !t.dataset?.key) t = t.parentElement;
+  return t;
+}
+
+function releaseAllForPointer(pid) {
+  const k = pointerState.get(pid);
+  if (k) { setKeyState(k, false); pointerState.delete(pid); }
+}
+
+document.querySelectorAll('#touch-controls [data-key]').forEach(btn => {
+  btn.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    const k = btn.dataset.key;
+    pointerState.set(e.pointerId, k);
+    setKeyState(k, true);
+    btn.classList.add('pressed');
+    btn.setPointerCapture?.(e.pointerId);
+  });
+  const release = e => {
+    btn.classList.remove('pressed');
+    releaseAllForPointer(e.pointerId);
+  };
+  btn.addEventListener('pointerup',    release);
+  btn.addEventListener('pointercancel', release);
+  btn.addEventListener('pointerleave',  release);
+  // disable context menu on long press
+  btn.addEventListener('contextmenu', e => e.preventDefault());
+});
+
+// tap-to-advance dialog (touch and click both)
+document.getElementById('dialog').addEventListener('click', () => {
+  if (state.mode === 'dialog') advanceDialog();
+});
+
+// prevent double-tap zoom on iOS
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('touchmove', e => {
+  // only prevent if the touch is inside the game (not inside scrollable overlays)
+  if (e.target.closest('#game-wrap canvas') || e.target.closest('#touch-controls')) e.preventDefault();
+}, { passive: false });
+
 // ============== SAVE/LOAD ==============
 
 function save() {
